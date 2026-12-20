@@ -1,2 +1,4 @@
-import glob,re
-print(sum(map(int,re.findall('took=(\d+)ms',open(f:=glob.glob('/i*/*')[0]).read()))),file=open(f.replace('in','out'),'w'))
+import re,glob
+p=re.compile(rb'took=(\d{1,30})ms')
+s=glob.glob('/input/*.in')[0]
+open(f'/output/{s[7:-3]}.out','w').write(str(sum(map(int,p.findall(open(s,'rb').read())))))
